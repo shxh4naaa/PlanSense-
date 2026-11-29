@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlanSense | Design to understand</title><style>
+:root {
+  color-scheme: light;
+  --page: #f4f7f6;
+  --ink: #19363d;
+  --button: #ffffff;
+  --border: #92aaa9;
+  --accent: #006e73;
+  --on-accent: #ffffff;
+  --divider: #d1dfdd;
+  --muted: #496368;
+  --surface: #ffffff;
+  --panel-border: #cbdad7;
+  --canvas: #fbfdfb;
+  --track: #dbe8e5;
+  --warning: #8c500b;
+  --hero-grid: #c4d5d0;
+  --hero-room: #e1efea;
+  --door: #359480;
+  --grid: #b3c8c1;
+  --room: #e4f0eb;
+  --wall: #556e71;
+  --furniture: #b4cdd0;
+  --elevation: #b8d4cb;
+  --edge: #60877e;
+  --outline: #547877;
+  --sun: #d98a18;
+  --selection: #5f39ac;
+  --accent-hover: #00595d;
+}
+body.dark {
+  color-scheme: dark;
+  --page: #0b1b2b;
+  --ink: #f4efe6;
+  --button: #19364a;
+  --border: #34566d;
+  --accent: #22d3ee;
+  --on-accent: #08212b;
+  --divider: #294356;
+  --muted: #a9bfcc;
+  --surface: #13293d;
+  --panel-border: #2c4558;
+  --canvas: #10253a;
+  --track: #263d50;
+  --warning: #f5a524;
+  --hero-grid: #29465c;
+  --hero-room: #15394b;
+  --door: #5eead4;
+  --grid: #234057;
+  --room: #1b4055;
+  --wall: #bfd5e2;
+  --furniture: #597d90;
+  --elevation: #356078;
+  --edge: #76a3b9;
+  --outline: #789aad;
+  --sun: #f5a524;
+  --selection: #ffffff;
+  --accent-hover: #58dfed;
+}
+:focus-visible { outline: 3px solid var(--selection); outline-offset: 2px; }
+input { accent-color: var(--accent); }
+hr { border: 0; border-top: 1px solid var(--divider); }
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;background:var(--button);border:1px solid var(--border);color:var(--ink);border-radius:9px;padding:10px 14px}button:hover{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);color:var(--on-accent);border:0;font-weight:750}.primary:hover{background:var(--accent-hover);color:var(--on-accent)}header{display:flex;align-items:center;gap:16px;padding:17px 30px;background:var(--surface);border-bottom:1px solid var(--divider);flex-wrap:wrap}header strong{font-size:24px;letter-spacing:-1px}em{color:var(--accent);font-style:normal}nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}main{padding:30px;max-width:1500px;margin:auto}h1{font-size:clamp(32px,5vw,68px);letter-spacing:-.05em;line-height:1.06;margin:20px 0}h2{letter-spacing:-.04em}p{line-height:1.6;color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:3px;color:var(--accent)}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;min-height:440px}.panel{background:var(--surface);border:1px solid var(--panel-border);border-radius:16px;padding:20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.cards .panel{min-height:140px}.studio{display:grid;grid-template-columns:160px minmax(300px,1fr) 250px;gap:12px}.tools button{display:block;width:100%;margin:6px 0;text-align:left}.canvas{background:var(--canvas);border:1px solid var(--border);border-radius:12px;overflow:hidden;position:relative}svg{width:100%;display:block;touch-action:none}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}input,select{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:8px;max-width:100%}label{display:block;color:var(--muted);font-size:12px;margin:8px 0}label input{display:block;width:100%;margin-top:4px}.meter{height:7px;background:var(--track);border-radius:8px;overflow:hidden;margin:8px 0 14px}.meter i{height:100%;display:block;background:var(--accent)}.small{font-size:12px;color:var(--muted)}.warning{color:var(--warning);font-size:12px;line-height:1.5;border-top:1px solid var(--border);padding:9px 0}.hidden{display:none!important}@media(max-width:850px){.hero{grid-template-columns:1fr}.studio{grid-template-columns:1fr}.tools button{display:inline-block;width:auto}main{padding:15px}}@media print{header,.tools,.bar,button{display:none!important}.studio{display:block}body{background:white;color:black}.panel{color:black}}
+.plan-sheet{margin:0;min-width:0;overflow:hidden;border:1px solid var(--panel-border);border-radius:16px;background:var(--canvas)}
+.plan-sheet svg{touch-action:auto}
+.plan-labels{font:600 10px system-ui,sans-serif;letter-spacing:1.2px}
+.plan-sheet figcaption{border-top:1px solid var(--divider);background:var(--surface);padding:12px 20px}
+</style><link rel="stylesheet" href="/studio.css"></head><body><header><strong>Plan<em>Sense.</em></strong><nav><button onclick="show('home')">Home</button><button onclick="dashboard()">My studio</button><button onclick="openDemo()">Demo</button><button onclick="show('learn')">Learn</button><button onclick="faculty()">Faculty</button><button aria-pressed="false" onclick="this.setAttribute('aria-pressed',document.body.classList.toggle('dark'));if(view==='model')drawModel()">◐ Dark theme</button></nav></header><main>
+<section id="home"><div class="hero"><div><div class="eyebrow">THE INTERACTIVE DESIGN STUDIO</div><h1>Design spaces.<br><em>Understand why.</em></h1><p>Explore floor plans, experiment with design choices and learn from immediate feedback — before your next critique.</p><button class="primary" onclick="dashboard()">Start designing →</button> <button onclick="openDemo()">Explore demo</button></div><figure class="plan-sheet">
+<svg viewBox="0 0 480 316" role="img" aria-labelledby="sheet-title">
+  <title id="sheet-title">Furnished apartment floor plan with a bedroom, kitchen, living room and study</title>
+  <defs>
+    <pattern id="heroGrid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="var(--hero-grid)" stroke-width=".7"/></pattern>
+    <pattern id="heroTile" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0V13" fill="none" stroke="var(--edge)" stroke-opacity=".28" stroke-width=".7"/></pattern>
+  </defs>
+  <rect width="480" height="316" fill="url(#heroGrid)"/>
+  <!-- Dimension strings and north arrow -->
+  <g fill="none" stroke="var(--edge)" stroke-width=".9">
+    <path d="M55 29H207m66 0h142M55 23v14m360-14v14M51 33l8-8m352 8 8-8M34 52v80m0 47v89m-6-216h12m-12 216h12m-10-212 8-8m-8 224 8-8"/>
+  </g>
+  <g fill="var(--muted)" text-anchor="middle" font-family="monospace" font-size="10"><text x="240" y="32">10.00 m</text><text transform="translate(37 156) rotate(-90)">6.00 m</text><text x="448" y="27">N</text></g>
+  <path d="m448 32-5 15 5-3 5 3z" fill="var(--accent)"/>
+  <!-- Floor surfaces -->
+  <rect x="55" y="52" width="360" height="216" fill="var(--hero-room)"/>
+  <rect x="228" y="52" width="187" height="99" fill="url(#heroTile)"/>
+  <!-- Furniture drawn in plan -->
+  <g fill="var(--canvas)" stroke="var(--edge)" stroke-width="1.25" stroke-linejoin="round">
+    <rect x="72" y="63" width="70" height="70" rx="3"/><rect x="77" y="67" width="27" height="12" rx="3"/><rect x="109" y="67" width="27" height="12" rx="3"/>
+    <path d="M72 84h70v49H72z" fill="var(--elevation)"/><path d="M72 90h70"/>
+    <rect x="148" y="64" width="14" height="15" rx="2"/><circle cx="155" cy="71" r="4"/>
+    <path d="M251 55h161v80h-21V77H251z"/><rect x="312" y="59" width="25" height="13" rx="3"/><path d="M325 57v6"/>
+    <rect x="355" y="56" width="28" height="18" rx="1"/><g fill="none"><circle cx="362" cy="61" r="3"/><circle cx="375" cy="68" r="3.5"/></g>
+    <rect x="71" y="184" width="101" height="30" rx="4" fill="var(--elevation)"/><rect x="77" y="189" width="43" height="20" rx="3"/><rect x="122" y="189" width="44" height="20" rx="3"/>
+    <ellipse cx="123" cy="232" rx="26" ry="10"/><circle cx="134" cy="230" r="3" fill="var(--elevation)"/>
+    <rect x="338" y="170" width="58" height="23" rx="2"/><rect x="352" y="174" width="20" height="13" rx="1"/><path d="M350 188h24"/>
+    <rect x="357" y="194" width="19" height="14" rx="5" fill="var(--elevation)"/>
+    <g transform="translate(394 246)" fill="var(--elevation)"><circle r="9"/><path d="M0 1Q-15 1-11-10Q-2-10 0 1ZM0 1Q-5-12 5-14Q10-4 0 1ZM0 1Q8-8 14-2Q10 7 0 1ZM0 1Q8 10 0 13Q-7 9 0 1Z"/></g>
+  </g>
+  <!-- Cut walls, door swings and glazing -->
+  <g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="square">
+    <path d="M249 268H55V52h360v216H282M55 155h107m34 0h32V52M228 151h34m37 0h116M302 151v37m0 35v45"/>
+  </g>
+  <g fill="none" stroke="var(--edge)" stroke-width="1.2"><path d="M162 155v-34a34 34 0 0 1 34 34M262 151v-37a37 37 0 0 1 37 37M302 188h35a35 35 0 0 1-35 35M282 268v-33a33 33 0 0 0-33 33"/></g>
+  <g fill="var(--canvas)" stroke="var(--accent)" stroke-width="1.4"><path d="M86 49h69v6H86zM289 49h65v6h-65zM87 265h79v6H87zM412 188h6v42h-6z"/><path d="M86 52h69m134 0h65M87 268h79m249-80v42"/></g>
+  <g class="plan-labels" fill="var(--ink)" text-anchor="middle"><text x="108" y="147">BEDROOM</text><text x="335" y="119">KITCHEN</text><text x="214" y="234">LIVING</text><text x="360" y="232">STUDY</text></g>
+  <g transform="translate(55 289)" fill="var(--ink)"><path d="M0 0h36v4H0z"/><path d="M36 0h36v4H36z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/><text x="80" y="5" font-family="monospace" font-size="9">2 m</text></g>
+</svg>
+<figcaption class="eyebrow">DRAW / ANALYSE / LEARN</figcaption>
+</figure></div><div class="cards"><div class="panel"><h2>01 / Draw</h2><p>Build a room or a complete home with editable elements.</p></div><div class="panel"><h2>02 / Analyse</h2><p>See educational lighting, space and accessibility indicators.</p></div><div class="panel"><h2>03 / Learn</h2><p>Improve your plan through guided challenges and explanations.</p></div></div></section>
+<section id="dash" class="hidden"><div class="eyebrow">YOUR WORKSPACE</div><h2 id="dashTitle"></h2><div class="bar"><button class="primary" onclick="start('Blank canvas',[])">+ Blank canvas</button><button onclick="start('1BHK',template(1))">1BHK</button><button onclick="start('2BHK',template(2))">2BHK</button><button onclick="start('Villa',template(3))">Villa</button><button onclick="document.getElementById('upload').click()">Import sketch reference</button><input type="file" accept="image/*" id="upload" hidden onchange="uploadSketch(this)"></div><div id="projects" class="cards"></div></section>
+<section id="demo" class="hidden"><div class="eyebrow">GUIDED DEMO</div><h1>Read a floor plan.</h1>
+<div class="tour"><div class="panel"><label for="tourHome">Choose a home</label><select id="tourHome" onchange="openDemo(Number(this.value))"><option value="1">Courtyard 1BHK</option><option value="2">Urban 2BHK</option><option value="3">Family villa</option></select>
+<svg id="tourPlan" role="img" aria-label="Annotated floor plan" viewBox="45 45 670 435"></svg></div>
+<div class="panel tour-notes"><div id="tourStep" class="eyebrow"></div><h2 id="tourTitle"></h2><p id="tourText"></p>
+<div class="bar"><button id="tourBack" onclick="tourMove(-1)">Previous</button><button class="primary" id="tourNext" onclick="tourMove(1)">Next stop</button></div>
+<button id="tourCopy" onclick="copyTour()">Edit a copy in My Studio</button></div></div></section>
+<section id="edit" class="hidden"><div class="bar"><input id="name" value="Untitled"><button onclick="undo()">Undo</button><button onclick="redo()">Redo</button><button onclick="save()" class="primary">Save project</button><button onclick="window.print()">Print report / PDF</button><button onclick="exportPlan()">Export JSON</button><span id="status" class="small"></span></div><section class="panel brief" id="brief" hidden><strong id="briefName"></strong><p id="briefGoal"></p><span id="briefStatus" role="status"></span> <button onclick="show('learn')">Back to Learning Lab</button></section><div class="studio"><aside class="panel tools"><div class="eyebrow">ELEMENTS</div><div id="toolButtons"></div><hr><button onclick="removeSelected()">Delete selected</button><button onclick="rotateSelected()">Rotate 90°</button></aside><div class="workarea"><div class="bar modes" aria-label="Studio view">
+<button data-mode="plan" onclick="setView('plan')">2D plan</button>
+<button data-mode="model" onclick="setView('model')">3D model</button>
+<button data-mode="calculations" onclick="setView('calculations')">Calculations</button></div>
+<div id="calculations" class="panel" hidden></div><div class="canvas" id="viewport">
+<canvas id="model" aria-label="3D floor plan" hidden></canvas><p id="modelError" hidden>3D rendering is unavailable in this browser.</p><svg id="drawing" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="camera" class="panel" hidden>
+<label>Viewing angle <input id="angle" type="range" min="-180" max="180" value="35" oninput="drawModel()"></label>
+<label><input type="checkbox" id="cutaway" checked onchange="drawModel()"> Cutaway walls</label>
+<p class="small">Select an element in the model to adjust its dimensions. Full walls are shown at an assumed height of 2.7 m.</p></div>
+<div id="daylight" class="panel" style="margin-top:12px"><label>Time of day <span id="hourText">12:00</span><input id="hour" type="range" min="6" max="18" value="12" oninput="render()"></label><label><input type="checkbox" id="overlay" checked onchange="render()" style="display:inline;width:auto"> Show illustrative daylight overlay</label><div class="small">Drag objects to move them. Select an object to edit its exact dimensions. Grid: 0.25 m.</div></div><div id="versions" class="bar"></div></div>
+<aside class="inspector"><section class="panel"><div class="eyebrow">MEASUREMENTS</div>
+<h3 id="elementName">Select an element</h3><div id="props" hidden>
+<label>Width <output id="widthValue" for="widthSlider"></output><input id="widthSlider" type="range" step="0.025" min="0.1"></label>
+<label>Depth <output id="depthValue" for="depthSlider"></output><input id="depthSlider" type="range" step="0.025" min="0.1"></label></div>
+<p id="measurementHint" class="small">Select a room or an object to adjust its size.</p></section><section class="panel"><div class="eyebrow">LIVE DESIGN REVIEW</div><h2 id="score">—</h2><div id="scores"></div><div id="warnings"></div><div class="small">Educational heuristics only. Not a verified building-code or engineering assessment.</div></section></aside></div></section>
+<section id="learn" class="hidden"><div class="eyebrow">LEARNING LAB</div><h2>All challenges unlocked</h2><div id="challenges" class="cards"></div></section><section id="faculty" class="hidden"><h2>Project review</h2><p>Local demonstration of project-level analytics. No separate faculty authentication.</p><div id="review" class="cards"></div></section></main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),uid=()=>crypto.randomUUID(),copy=x=>JSON.parse(JSON.stringify(x));let plan=[],selected=null,history=[],future=[],versions=[],id='',drag=null,reference='';const scale=40;
+const types={Bedroom:[160,140],Living:[200,160],Kitchen:[120,120],Bathroom:[90,90],Corridor:[120,48],Study:[120,120],Wall:[160,8],Door:[36,8],Window:[60,8],Bed:[76,84],Sofa:[84,36],Table:[60,40],Column:[14,14]};const rooms=['Bedroom','Living','Kitchen','Bathroom','Corridor','Study'];function item(t,x,y,w,h){return {id:uid(),type:t,x,y,w:w||types[t][0],h:h||types[t][1]}}function template(n){let a=[item('Living',80,80,240,180),item('Kitchen',320,80,160,180),item('Bedroom',80,260,200,180),item('Bathroom',280,310,100,130),item('Corridor',280,260,200,50),item('Window',120,80),item('Window',350,80),item('Window',120,432),item('Door',300,252),item('Bed',110,300),item('Sofa',110,120)];if(n>1)a.push(item('Bedroom',480,80,200,230),item('Window',530,80),item('Bed',520,130),item('Door',480,260,8,36));if(n>2)a.push(item('Study',480,310,200,130),item('Window',530,432),item('Table',520,350));return a}
+function show(s){for(let v of ['home','dash','demo','edit','learn','faculty'])$(v).classList.toggle('hidden',v!==s)}async function list(){try{return await (await fetch('/api/projects')).json()}catch{return []}}async function dashboard(){show('dash');$('dashTitle').textContent='Your projects';let data=await list();$('projects').innerHTML='';if(!data.length)$('projects').innerHTML='<div class="panel"><h2>A fresh canvas awaits.</h2><p>Create your first project using the options above.</p></div>';for(let p of data){let el=document.createElement('div');el.className='panel';el.innerHTML=`<div class="eyebrow">SAVED PROJECT</div><h2>${esc(p.name)}</h2><p>${p.plan.filter(i=>rooms.includes(i.type)).length} spaces · ${analyse(p.plan).total} design score</p>`;let b=document.createElement('button');b.textContent='Open studio →';b.onclick=()=>start(p.name,p.plan,p.id);el.append(b);{let del=document.createElement('button');del.textContent='Delete';del.onclick=async()=>{if(confirm('Delete project?')){await fetch('/api/projects/'+p.id,{method:'DELETE'});dashboard()}};el.append(del)}$('projects').append(el)}}function start(n,p,pid,challenge=null){activeChallenge=challenge;$('versions').replaceChildren();$('status').textContent='';id=pid||uid();plan=copy(p);selected=null;history=[];future=[];versions=[];view='plan';$('angle').value=35;$('cutaway').checked=true;reference='';$('name').value=n;show('edit');render()}function checkpoint(){history.push(copy(plan));future=[]}function undo(){if(history.length){future.push(copy(plan));plan=history.pop();selected=null;render()}}function redo(){if(future.length){history.push(copy(plan));plan=future.pop();selected=null;render()}}function add(t){checkpoint();let a=item(t,100+plan.length%8*20,100+plan.length%6*20);plan.push(a);selected=a.id;render()}function removeSelected(){if(selected){checkpoint();plan=plan.filter(a=>a.id!==selected);selected=null;render()}}function rotateSelected(){let a=plan.find(x=>x.id===selected);if(a){checkpoint();[a.w,a.h]=[a.h,a.w];render()}}const near=(a,b)=>{let x=b.x+b.w/2,y=b.y+b.h/2;return x>=a.x-12&&x<=a.x+a.w+12&&y>=a.y-12&&y<=a.y+a.h+12&&(Math.min(Math.abs(x-a.x),Math.abs(x-a.x-a.w),Math.abs(y-a.y),Math.abs(y-a.y-a.h))<=16)};function analyse(p){let r=p.filter(a=>rooms.includes(a.type)),wins=p.filter(a=>a.type==='Window'),doors=p.filter(a=>a.type==='Door'),warnings=[],area=r.reduce((s,a)=>s+a.w*a.h/1600,0),space=0,light=0,vent=0,access=0;for(let a of r){let ar=a.w*a.h/1600,ws=wins.filter(b=>near(a,b));let ok=ar>=(a.type==='Bedroom'?9.5:a.type==='Bathroom'?2.5:5);space+=ok?100:45;light+=Math.min(100,ws.length*65);vent+=Math.min(100,ws.length*50);let wide=a.type!=='Corridor'||Math.min(a.w,a.h)>=48;access+=wide?100:30;if(!ok)warnings.push(a.type+': small floor area. Consider enlarging the space.');if(!ws.length&&a.type!=='Corridor')warnings.push(a.type+': no nearby window detected. Explore natural light and fresh air.');if(!wide)warnings.push('Corridor: try a clear width of 1.2 m for this exercise.')}if(doors.some(a=>Math.max(a.w,a.h)<36)){access*=.8;warnings.push('Narrow door detected. Explore a 0.9 m clear opening.')}let vals=[space,light,vent,access].map(x=>r.length?Math.round(x/r.length):0);return {vals,total:Math.round(vals.reduce((a,b)=>a+b,0)/4),area,warnings}}function render(){let svg=$('drawing'),hour=+$('hour').value;$('hourText').textContent=hour+':00';let out='<defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--grid)" stroke-width=".6"/></pattern></defs><rect width="800" height="600" fill="url(#grid)"/>';if(reference)out+=`<image href="${reference}" x="0" y="0" width="800" height="600" opacity=".4"/>`;let sorted=[...plan].sort((a,b)=>Number(rooms.includes(b.type))-Number(rooms.includes(a.type)));for(let a of sorted){let room=rooms.includes(a.type),color=room?'var(--room)':a.type==='Window'?'var(--sun)':a.type==='Door'?'var(--door)':a.type==='Wall'?'var(--wall)':'var(--furniture)';out+=`<g data-id="${a.id}"><rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="${room?0:3}" fill="${color}" stroke="${selected===a.id?'var(--selection)':room?'var(--accent)':'var(--outline)'}" stroke-width="${selected===a.id?3:1.5}"/>`;if(room&&$('overlay').checked){let count=plan.filter(b=>b.type==='Window'&&b.x>=a.x-10&&b.x<=a.x+a.w+10&&b.y>=a.y-10&&b.y<=a.y+a.h+10).length;if(count)out+=`<rect pointer-events="none" x="${a.x+3}" y="${a.y+3}" width="${Math.max(0,a.w-6)}" height="${Math.max(0,a.h-6)}" fill="var(--sun)" opacity="${.08+.13*(1-Math.abs(hour-12)/6)}"/>`}if(a.h>25&&a.w>35)out+=`<text pointer-events="none" x="${a.x+a.w/2}" y="${a.y+a.h/2}" fill="var(--ink)" font-size="12" text-anchor="middle">${a.type}</text>`;out+='</g>'}svg.innerHTML=out;updateWorkspace();updateChallenge();let v=analyse(plan);$('score').textContent=v.total+' / 100';$('scores').innerHTML=['Space','Daylight potential','Ventilation potential','Accessibility'].map((n,i)=>`${n} <strong style="float:right">${v.vals[i]}</strong><div class="meter"><i style="width:${v.vals[i]}%"></i></div>`).join('')+`<p>Room area sum: ${v.area.toFixed(1)} m²</p>`;$('warnings').innerHTML=v.warnings.map(w=>`<div class="warning">${esc(w)}</div>`).join('')||'<p class="small">No heuristic warnings detected.</p>'}
+function point(e){let p=$('drawing').createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($('drawing').getScreenCTM().inverse())}let svg=$('drawing');svg.addEventListener('pointerdown',e=>{let g=e.target.closest('[data-id]');selected=g?g.dataset.id:null;if(selected){let a=plan.find(x=>x.id===selected),p=point(e);checkpoint();drag={dx:p.x-a.x,dy:p.y-a.y};svg.setPointerCapture(e.pointerId)}render()});svg.addEventListener('pointermove',e=>{if(!drag)return;let a=plan.find(x=>x.id===selected),p=point(e);a.x=Math.max(0,Math.round((p.x-drag.dx)/10)*10);a.y=Math.max(0,Math.round((p.y-drag.dy)/10)*10);render()});svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);
+async function save(){try{let res=await fetch('/api/projects/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('name').value,plan})});if(!res.ok)throw Error();versions.push(copy(plan));let b=document.createElement('button');b.textContent='Version '+versions.length;let i=versions.length-1;b.onclick=()=>{checkpoint();plan=copy(versions[i]);render()};$('versions').append(b);$('status').textContent='Saved ✓'}catch{$('status').textContent='Save failed'}}function exportPlan(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({name:$('name').value,plan},null,2)],{type:'application/json'}));a.download='plansense.json';a.click();URL.revokeObjectURL(a.href)}function uploadSketch(input){let f=input.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{start('Sketch tracing',[]);reference=reader.result;render()};reader.readAsDataURL(f)}async function faculty(){show('faculty');let p=await list();$('review').innerHTML=p.map(a=>`<div class="panel"><h2>${esc(a.name)}</h2><p>Design score: ${analyse(a.plan).total}/100</p><p>${analyse(a.plan).warnings.length} heuristic warnings</p></div>`).join('')||'<p>No saved projects to review.</p>'}for(let t of Object.keys(types)){let b=document.createElement('button');b.textContent='+ '+t;b.onclick=()=>add(t);$('toolButtons').append(b)}
+</script><script src="/studio.js"></script><script src="/model.js"></script><script src="/learning.js"></script></body></html>

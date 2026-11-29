@@ -1,0 +1,30 @@
+.studio { align-items: start; }
+.inspector { display: grid; gap: 12px; }
+.inspector h3 { margin: 12px 0; }
+.inspector output { float: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type=range] { padding: 0; min-height: 24px; }
+.modes button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.workarea { min-width: 0; }
+#model { display: block; width: 100%; aspect-ratio: 4/3; }
+#camera { margin-top: 12px; }
+#cutaway { display: inline; width: auto; }
+#calculations { overflow-x: auto; }
+#calculations table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#calculations th, #calculations td { padding: 8px 5px; border-bottom: 1px solid var(--divider); text-align: right; }
+#calculations tr > :first-child { text-align: left; }
+#calculations button { padding: 4px 8px; }
+#calculations tr.selected { background: var(--room); }
+[hidden] { display: none !important; }
+@media (max-width:850px) {
+  .workarea { grid-row: 1; }
+  .inspector { grid-row: 2; }
+}
+.tour { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr); gap: 18px; align-items: start; }
+#tourPlan { margin-top: 16px; background: var(--canvas); border-radius: 10px; }
+.tour-notes h2 { font-size: clamp(24px, 3vw, 40px); margin-bottom: 8px; }
+.tour-notes button:disabled { opacity: .5; cursor: default; }
+#tourCopy { margin-top: 12px; }
+.brief { margin-bottom: 14px; border-left: 4px solid var(--accent); }
+.brief p { margin: 4px 0; }
+#briefStatus { display: inline-block; margin-right: 14px; font-weight: 650; color: var(--accent); }
+@media(max-width:760px) { .tour { grid-template-columns: 1fr; } }
